@@ -1,0 +1,22 @@
+{
+  "name": "skybound-arena-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/dev.mjs",
+    "admin-key": "node scripts/admin-key.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "2.0.6",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.2.17"
+  }
+}

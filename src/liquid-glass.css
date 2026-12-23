@@ -1,0 +1,607 @@
+/* Liquid glass: one translucent surface, refracted edges, brief prism reactions. */
+:root{--glass-ink:#f4f6ff;--glass-muted:#c4cce1;--glass-line:#ffffff30;--glass-dark:#17233c;--prism:linear-gradient(112deg,#93ecff 0%,#bdb5ff 32%,#f8b9e1 64%,#ffe4b2 100%)}
+body{color:var(--glass-ink)}
+button{position:relative;isolation:isolate;overflow:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s,background-color .25s}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #bcf2ff;outline-offset:4px}
+button:not(:disabled):active{transform:scale(.975)}
+header{top:14px;left:24px;right:24px;padding:12px 16px;border:1px solid #ffffff3d;border-radius:22px;background:linear-gradient(125deg,#20364e9c,#26334961);box-shadow:0 12px 40px #0b153326,inset 0 1px #ffffff38;backdrop-filter:blur(20px) saturate(1.45);-webkit-backdrop-filter:blur(20px) saturate(1.45)}
+.brand{font-size:13px;letter-spacing:2px;color:#f4f7ff}.brand-mark{color:#c7e9ff;filter:drop-shadow(0 0 8px #b5c5ff50)}
+.utility{border-radius:13px;border-color:#ffffff30;background:#ffffff0b;backdrop-filter:none;color:#edf1ff;min-height:40px}
+.music-active{color:#d2f3ff;background:#b9daff19;border-color:#c3e4ff55}
+.menu{padding:104px 5vw 36px;background:linear-gradient(90deg,#0d193a70,#12274922 58%,transparent);align-items:flex-start;scrollbar-color:#b8c5f05c transparent;scrollbar-width:thin}
+.menu-content{position:relative;isolation:isolate;width:650px;max-width:100%;padding:26px 28px 24px;border:1px solid #ffffff42;border-radius:28px;background:radial-gradient(ellipse at 2% 0%,#94c9ff1f,transparent 55%),radial-gradient(ellipse at 100% 100%,#e09ffc12,transparent 54%),linear-gradient(125deg,#1c2948c9,#17253ab5);box-shadow:0 24px 80px #06112c40,inset 0 1px #ffffff38,inset 0 -1px #b5c7ff1a;backdrop-filter:blur(25px) saturate(1.45);-webkit-backdrop-filter:blur(25px) saturate(1.45)}
+.menu-content::before,.dialog::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#d2f8ff99,transparent 25%,#d1b3ff40 50%,transparent 73%,#f8d5c899);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;pointer-events:none;z-index:2}
+.menu .eyebrow{font-size:11px;letter-spacing:2px;color:#c9dcff;gap:12px;margin:0 0 14px;flex-wrap:wrap}.eyebrow span{border-radius:20px;padding:5px 9px;border-color:#d0dcff33;color:#d6dfff;background:#b4c6ff0b;font-size:10px}
+.menu h1{font-size:clamp(38px,4.4vw,62px);letter-spacing:-2.8px;line-height:1.04;margin:0 0 12px}.menu h1 span{display:inline;margin-left:.18em;background:var(--prism);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu .description{font-size:15px;line-height:1.5;color:var(--glass-muted);margin:0 0 20px;max-width:none}
+.identity-heading{color:#b4c2df;font-size:10px;margin-bottom:8px}.identity-heading button{color:#d6e0f8;font-size:12px;padding:4px}.combat-card{background:linear-gradient(110deg,#c1d5ff13,#ffffff05);border-color:#d9e3ff28;border-radius:16px;box-shadow:inset 0 1px #ffffff12;margin-bottom:14px;padding:12px 14px}.combat-card dd{color:#f2f5ff}.combat-card dt{color:#b3c2df;font-size:11px}.combat-card .combat-wins dd{color:#c9e6ff}.admin-card{border-color:#f7d8aa55;background:linear-gradient(110deg,#d9ba8020,#e4c4ff0d)}
+.community-actions{margin-bottom:18px}.community-actions button{border-radius:12px;background:#d3dfff0b;border-color:#d9e3ff26;color:#dfe8ff;padding:10px 12px;font-size:13px}.community-actions #adminBtn{background:#ffdfb510;border-color:#ffdfb53d;color:#ffe4bd}
+.roster-label{font-size:11px;color:#d0daf2;letter-spacing:1.4px;margin-bottom:10px}.hero-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.hero-choice{border-radius:15px;border-color:#d5dcff24;background:linear-gradient(160deg,#d5ddff17,#d5ddff04);padding:5px 3px 11px}.hero-choice strong{color:#f2f4ff;font-size:12px;line-height:1.3}.hero-choice small{font-size:10px;color:#c1cbe1}.hero-choice canvas{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s;filter:drop-shadow(0 6px 7px #070d2740)}
+.hero-choice[aria-pressed=true]{border:2px solid #c5d5ff;background:linear-gradient(155deg,#a4d5ff32,#b7a3ff23 54%,#edbbd51a);box-shadow:0 0 25px #b5bdff18,inset 0 1px #ffffff33;padding:4px 2px 10px}.hero-choice[aria-pressed=true]::after{color:#e1eaff}.hero-choice.locked{background:#c9d5ff05;border-color:#c7d7fa28;border-style:solid}.hero-choice.locked canvas{opacity:.52}.hero-choice.locked small{color:#e5cfa5}
+.wallet-row{margin:12px 0 16px;gap:12px}.coin-balance{color:#ffe2ac;font-size:13px}.coin-balance strong{font-size:21px;font-variant-numeric:tabular-nums}.wallet-row #shopBtn{font-size:14px;padding:12px 18px;border-color:#d4cbff70;color:#f3eaff;background:linear-gradient(115deg,#c3d6ff21,#c8afff25 55%,#f0bfdf19);box-shadow:inset 0 1px #ffffff26,0 5px 24px #a9a0ff0c}
+.primary{color:#18203b;background:var(--prism);border:1px solid #ffffff4d;border-radius:14px;box-shadow:0 8px 26px #a4caff18,inset 0 1px #ffffff94;font-weight:750}.primary:hover{background:var(--prism)}
+.secondary{color:#e1e8fa;background:linear-gradient(115deg,#dce5ff0e,#e1e8ff06);border-color:#d6e2ff33;border-radius:13px}.mode-grid button{font-size:14px;min-height:48px}.online-entry{background:linear-gradient(110deg,#a5baff12,#c2b9ff12);border-color:#cfc7ff38;font-size:14px;padding:12px}.difficulty{font-size:14px;color:#d7e1f6;margin-bottom:8px}.difficulty select{background-color:#132139cc;border-color:#d8e6ff38;border-radius:12px;color:#f2f5ff;padding-top:10px;padding-bottom:10px}.cpu-note{font-size:12px;color:#b6c4df;line-height:1.5}.hero-info{background:#d6c6ff0c;border-color:#d6c6ff33;border-radius:12px;color:#dce5fc}
+.game-updates{border-color:#e0e5ff21}.game-updates p,.build-version{color:#adbedc}.update-line button{border-radius:10px;border-color:#d2ddff30;background:#d9e3ff0b;color:#e8efff}.net-mini{color:#b5c4df}.scene-caption{right:5%;bottom:14%;padding:18px 22px;border:1px solid #ffffff55;border-radius:20px;background:#e6f4ff61;color:#183852;text-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.scene-caption small{color:#34516b}
+.shade{padding:28px;background:radial-gradient(ellipse at 20% 5%,#8bafff18,transparent 56%),radial-gradient(ellipse at 88% 95%,#e596c51a,transparent 55%),#08132f75;backdrop-filter:blur(16px) saturate(.85);-webkit-backdrop-filter:blur(16px) saturate(.85)}
+.dialog{position:relative;isolation:isolate;border-radius:28px;border-color:#e4e9ff47;padding:32px;background:radial-gradient(ellipse at 2% 0%,#a7d2ff24,transparent 50%),radial-gradient(ellipse at 100% 100%,#dca4ff15,transparent 50%),linear-gradient(135deg,#20304dd9,#1c2441c7);box-shadow:0 28px 100px #020b3080,inset 0 1px #ffffff4a,inset 0 -1px #a0b6ff22;scrollbar-color:#a4b8e378 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+.dialog h2{color:#f4f6ff;letter-spacing:-1.3px;font-size:34px}.dialog p{color:#c2cde4;font-size:15px;line-height:1.65}.dialog .small-label{color:#bdd9ff!important;letter-spacing:1.8px;font-size:11px!important}.dialog .primary{font-size:15px;padding:14px 18px}.dialog .secondary{font-size:14px;padding:13px}.dialog .tip,.result-score{border-color:#d0dfff24}.dialog .controls-list{color:#d6e0f8}
+.shop-dialog{width:min(1060px,100%)}.store-heading{gap:20px;align-items:center}.store-heading .coin-balance{padding:11px 16px;border:1px solid #ffe6b42e;border-radius:16px;background:#ffe5bd09}.store-heading .small-label{margin-top:0}.shop-dialog>p:first-of-type{margin:14px 0 20px;font-size:14px}.shop-heroes{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 28px}
+.shop-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:18px;border:1px solid #dfe6ff38;border-radius:22px;background:radial-gradient(ellipse at 50% 12%,#aac9ff2a,transparent 57%),linear-gradient(155deg,#ffffff10,#ced7ff04);box-shadow:inset 0 1px #ffffff25,0 8px 30px #040c291a;transition:border-color .25s,box-shadow .25s,transform .25s}
+.shop-hero:nth-child(2){background:radial-gradient(ellipse at 50% 12%,#d5a5ff2d,transparent 57%),linear-gradient(155deg,#ffffff10,#d8c5ff04)}.shop-hero:nth-child(3){background:radial-gradient(ellipse at 50% 12%,#9bf6ec23,transparent 57%),linear-gradient(155deg,#ffffff10,#c5fff904)}
+.shop-hero canvas{width:142px;height:169px;align-self:center;flex-shrink:0;filter:drop-shadow(0 12px 15px #07122e80);transition:transform .4s cubic-bezier(.22,1,.36,1)}.shop-hero>div{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;width:100%}.shop-hero h3{font-size:18px;line-height:1.4;margin:8px 0;color:#f4f6ff;letter-spacing:-.3px}.shop-hero .price{display:inline-block;color:#e6dcff;border:1px solid #e4d7ff32;background:#cfbeff14;padding:4px 9px;border-radius:8px;font-size:13px}.shop-hero p{font-size:13px;line-height:1.65;color:#c4cfe6;margin:13px 0 18px;flex:1}.shop-hero p b{color:#dceaff}.shop-hero .primary{margin-top:auto;min-height:44px;padding:11px 6px;font-size:13px}.shop-hero .primary:disabled{opacity:.65;color:#cbd6ef;background:#c6d9ff13;border-color:#d6e3ff24;box-shadow:inset 0 1px #ffffff15}
+.upgrade-title{color:#edf1ff;font-size:19px;letter-spacing:-.4px}.store-note{color:#b7c6e4!important;font-size:13px!important}.upgrade-grid{gap:12px}.upgrade-card{background:linear-gradient(140deg,#d5e0ff10,#d5e0ff05);border-color:#d6e0ff29;border-radius:16px;padding:16px}.upgrade-card h4{font-size:14px;color:#eaf0ff}.upgrade-card h4 span{color:#c6d7ff}.upgrade-card p{color:#bdcbe5;font-size:13px}.upgrade-card .secondary{font-size:12px;padding:10px 6px}#shopMessage{color:#bcecff}#shopClose{background:#d1dcff0f;border-color:#d1dcff40}
+.tour-steps li{background:#c6dcff09;border-color:#d5dfff26;border-radius:14px;padding:13px}.tour-steps .current{background:linear-gradient(110deg,#abdfff24,#c0afff20);border-color:#c4d2ff9e}.tour-steps small{color:#bbc9e2}.round-number{background:#c7d6ff14;color:#c9d6f4}.tour-steps .current .round-number{background:var(--prism);color:#223052}.champion-prize{background:linear-gradient(110deg,#ecd0a622,#d9b2e31f);border:1px solid #ffe1af2d;border-radius:14px;color:#ffe2b0;gap:12px}
+.ranking-table-wrap{border-color:#d5e1ff30;border-radius:16px}.ranking-table thead th{background:#cddcff0b;color:#c3d2ee}.ranking-table th,.ranking-table td{border-color:#d0dcff1c}.ranking-table .ranking-wins{color:#c9e3ff}.ranking-table .my-ranking{background:#c4d5ff0f}.dialog .local-label{color:#cdd9f5;background:#c2d5ff10;border-color:#c9daff25;border-radius:9px}.dialog .community-note{color:#bbcae5}.player-result{background:#d6e0ff0a;border-color:#cddfff30;border-radius:13px}.player-result[aria-pressed=true]{border-color:#c8d9ff;background:#c5d5ff1c}.gift-panel{background:linear-gradient(140deg,#e1c4f318,#bedbff0b);border-color:#e2d6ff3b;border-radius:18px}
+.account-dialog input,.account-dialog select,.admin-dialog input,.net-dialog textarea,.net-dialog select{background-color:#101d35b0;color:#f1f5ff;border-color:#cedfff45;border-radius:12px}.account-dialog small{color:#b4c5e1}.account-choice{border-radius:12px;border-color:#d6e2ff30;background:#d6e2ff10;color:#e5edff}.account-dialog #accountHint{color:#c3cee6}.account-dialog #recoveryCode{color:#d2e7ff;background:#111f39ad;border-color:#c9dcff7a;border-radius:14px}.account-dialog .recovery-note{color:#c2cde4}.net-dialog #netStatus{background:#c0d8ff11;border:1px solid #d4e6ff25;color:#d5e6ff;border-radius:12px}.net-details{color:#c4d0e8}.net-details summary{color:#e0eaff}
+#hud .fighter-card{border-radius:18px;background:linear-gradient(130deg,#203951dc,#14263dbf);border-color:#ddedff38;box-shadow:inset 0 1px #ffffff25,0 8px 26px #0a183630;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#hud .fighter-card.rival{background:linear-gradient(230deg,#443750d9,#202d44bf)}#hud .match-info{border-radius:14px;border:1px solid #e4f0ff33;background:#19334bd4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#app.playing footer{left:24px;right:24px;bottom:15px;padding:12px 18px;border:1px solid #ffffff55;border-radius:18px;background:#e8f4ff73;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#app.playing .key-guide,#app.playing .footer-note{color:#18334d}
+/* Effects are short-lived DOM nodes; they never capture clicks or keyboard focus. */
+.ui-prism-layer{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;border-radius:inherit}
+.ui-prism-bloom{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 25% 35%,#79cfff80,transparent 45%),radial-gradient(ellipse at 75% 30%,#bb95ff7a,transparent 48%),radial-gradient(ellipse at 65% 75%,#ffb2da73,transparent 47%),radial-gradient(ellipse at 25% 75%,#ffd1a65c,transparent 43%);filter:blur(12px);mix-blend-mode:screen;will-change:transform,opacity}
+.ui-prism-ripple{position:absolute;border-radius:50%;pointer-events:none;background:conic-gradient(from 25deg,#96ecff75,#bab4ff80,#f2b5dc80,#ffe0b478,#96ecff75);mix-blend-mode:screen;will-change:transform,opacity;z-index:1}
+.ui-dialog-sheen{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:1}.ui-dialog-sheen::after{content:'';position:absolute;top:-30%;bottom:-30%;width:32%;left:-55%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#a1e2ff0f,#dec6ff35,#ffd9db20,transparent);animation:glass-sweep 1.1s cubic-bezier(.2,.7,.25,1) both}
+@keyframes glass-sweep{to{left:140%}}
+@media(hover:hover) and (pointer:fine){
+ .utility:hover,.secondary:hover,.community-actions button:hover,.update-line button:hover,.account-choice:hover,.player-result:hover{background-color:#cfddff17;border-color:#e6eaff66;box-shadow:0 7px 24px #b6c9ff10,inset 0 1px #ffffff2a;transform:translateY(-2px)}
+ .primary:not(:disabled):hover{box-shadow:0 9px 32px #c5baff40,inset 0 1px #ffffffa6;transform:translateY(-2px)}
+ .hero-choice:hover{border-color:#c8d6ff80;background-color:#c9dfff16;transform:translateY(-3px)}.hero-choice:hover canvas{transform:translateY(-3px) scale(1.04)}
+ .shop-hero:hover{border-color:#d8ddff79;box-shadow:0 12px 35px #0a12303d,inset 0 1px #ffffff3b;transform:translateY(-3px)}.shop-hero:hover canvas{transform:translateY(-5px) scale(1.035)}
+}
+/* Deeper refraction and a soft, pointer-following reflection on shop glass. */
+.menu-content,.dialog{backdrop-filter:blur(28px) saturate(1.65);-webkit-backdrop-filter:blur(28px) saturate(1.65);box-shadow:0 28px 85px #07122b66,inset 0 2px 2px #ffffff42,inset 2px 0 2px #d8f9ff24,inset -2px -2px 3px #d5c7ff24}
+.menu-content::before,.dialog::before{padding:2px;background:linear-gradient(126deg,#e1faffb8,#c5d5ff18 22%,#eed9ff88 48%,#ffdec518 73%,#b5f6ff99)}
+.combat-card{position:relative;overflow:hidden;isolation:isolate}.shop-hero::before,.combat-card::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(230px circle at var(--glass-x,30%) var(--glass-y,0%),#e3f7ff28,transparent 70%);opacity:.45;transition:opacity .25s}.glass-reflecting::before{opacity:1}
+.shop-hero{box-shadow:inset 0 2px #ffffff38,inset 1px 0 #ffffff17,0 8px 30px #040c291a}.shop-hero.legendary-hero{border-color:#b1ffb05c;background:radial-gradient(ellipse at 50% 12%,#8dff9d30,transparent 65%),linear-gradient(155deg,#d9ffc414,#a5dec409)}.legendary-hero .price{color:#d7ffc1;background:#a5eeac17;border-color:#c5fdbd4a}.hero-choice[data-hero=voldemort]{border-color:#c1ffc54a}.hero-choice[data-hero=voldemort][aria-pressed=true]{border-color:#ceffd0;background:linear-gradient(155deg,#b4ffd433,#a7cfb923)}
+@media (min-width:701px) and (max-width:1000px){.shop-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.menu-content,.dialog{background:#1d2b46}header{background:#25384de8}.shade{background:#08132fdd}}
+@media(min-width:1000px) and (max-height:800px){.menu{padding-top:96px}.menu-content{padding:22px 26px}.menu h1{font-size:44px;line-height:1.08}.menu .description{font-size:14px;margin-bottom:16px}.menu .eyebrow{margin-bottom:12px}.hero-choice canvas{width:58px!important;height:58px!important}}
+@media(max-width:850px){header{left:16px;right:16px;top:12px;padding:10px 12px}.menu{padding:96px 24px 28px}.menu-content{width:650px;padding:24px}.menu h1{font-size:50px}.shop-heroes{gap:12px}.shop-hero{padding:14px}.shop-hero h3{font-size:17px}.scene-caption{display:none}}
+@media(max-width:700px){.shade{padding:16px}.dialog{border-radius:24px;padding:25px;max-height:calc(100dvh - 32px)}.shop-heroes{grid-template-columns:1fr}.shop-hero{flex-direction:row;align-items:center;padding:18px;gap:16px}.shop-hero canvas{width:96px;height:114px}.shop-hero p{font-size:13px}.shop-hero .primary{margin-top:0}.shop-hero h3{margin-top:0}.upgrade-grid{grid-template-columns:1fr}.upgrade-card .secondary{font-size:14px}.menu h1{font-size:46px}.store-heading .coin-balance{padding:9px 10px}.store-heading .coin-balance strong{font-size:18px}.store-heading .small-label{font-size:10px!important}.hero-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-choice strong{font-size:13px;min-height:22px}.hero-choice small{font-size:11px}.hero-choice canvas{width:70px!important;height:72px!important}.wallet-row #shopBtn{font-size:13px;padding:11px 12px}.mode-grid{grid-template-columns:1fr 1fr}.mode-grid button{font-size:13px}.upgrade-card p{min-height:0}.brand{font-size:11px;letter-spacing:1px}.scene-caption{display:none}}
+@media(max-width:520px){header{left:9px;right:9px;top:9px;padding:9px 10px;border-radius:18px}.brand{font-size:10px;letter-spacing:1px;gap:5px}.brand-mark{width:22px}.top-actions{gap:4px}.utility{min-height:36px;min-width:32px;padding:7px;border-radius:11px}.menu{padding:83px 12px 22px}.menu-content{padding:21px 16px;border-radius:23px}.menu h1{font-size:39px;letter-spacing:-2px}.menu .eyebrow{font-size:9px;letter-spacing:1.3px;gap:6px;margin-bottom:13px}.eyebrow span{font-size:9px;padding:4px 6px}.menu .description{font-size:14px;margin-bottom:18px}.identity-heading{font-size:9px;letter-spacing:.7px}.identity-heading button{font-size:11px}.combat-card{padding:12px 10px;gap:8px}.combat-card dt{font-size:10px}.combat-card dd{font-size:13px}.combat-card .combat-wins dd{font-size:18px}.community-actions button{font-size:12px}.wallet-row{flex-wrap:wrap;gap:10px}.wallet-row #shopBtn{flex:1;font-size:13px;white-space:normal}.coin-balance strong{font-size:19px}.difficulty{align-items:flex-start;flex-direction:column;gap:8px}.difficulty select{width:100%;font-size:14px}.mode-grid{grid-template-columns:1fr}.mode-grid button{font-size:14px}.online-entry{font-size:13px}.shade{padding:12px}.dialog{padding:23px 20px;border-radius:22px;max-height:calc(100dvh - 24px)}.dialog h2{font-size:28px;letter-spacing:-1px}.store-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}.store-heading .coin-balance{font-size:12px;padding:8px 12px}.shop-hero{flex-direction:column;align-items:stretch;gap:4px;padding:18px}.shop-hero canvas{width:112px;height:133px}.shop-hero h3{font-size:19px;margin-top:8px}.shop-hero p{font-size:14px}.shop-hero .primary{font-size:14px}.shop-dialog .store-note{font-size:13px!important}.ui-prism-bloom{filter:none;width:280px;height:280px;margin:-140px 0 0 -140px}#hud{top:78px}#app.playing footer{left:12px;right:12px;padding:10px 12px}.account-dialog #recoveryCode{font-size:16px;padding:13px}.ranking-table thead th{font-size:12px}.champion-prize{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){button,.hero-choice canvas,.shop-hero,.shop-hero canvas,.shop-hero::before,.combat-card::before{transition:none!important}.ui-prism-layer,.ui-prism-ripple,.ui-dialog-sheen{display:none!important}.ui-dialog-sheen::after{animation:none!important}button:hover,.shop-hero:hover,.hero-choice:hover canvas,.shop-hero:hover canvas{transform:none!important}}
+
+/* iOS-inspired frosted surfaces, grouped controls and rounded app tiles. */
+:root{--ios-ink:#182b43;--ios-secondary:#526780;--ios-blue:#087cff;--ios-hairline:#50729124;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif}
+body.christmas .menu{padding:104px 5vw 36px;background:linear-gradient(90deg,#d9e8ef5e,transparent 76%);scrollbar-width:thin;scrollbar-color:#738fa970 transparent}
+body.christmas .menu-content{width:690px;padding:26px;border-radius:36px;border:1px solid #ffffffce;color:var(--ios-ink);background:linear-gradient(135deg,#f9fcffdb,#e9f1f8c7);box-shadow:0 24px 70px #16385824,inset 0 2px 2px #fff;backdrop-filter:blur(32px) saturate(1.7);-webkit-backdrop-filter:blur(32px) saturate(1.7)}
+body.christmas .menu-content::before,body.christmas .dialog::before{background:linear-gradient(130deg,#fff,#ffffff18 35%,#fff9 70%,#ffffff18);padding:1px}
+body.christmas .menu .eyebrow{font-size:11px;letter-spacing:1.6px;color:#516c87;margin-bottom:16px}
+body.christmas .menu .eyebrow span{background:#ffffff91;border:0;color:#915336;border-radius:20px;padding:6px 10px;font-size:10px}
+body.christmas .menu .arena-heading h1{font-size:52px;line-height:1.02;letter-spacing:-2.7px;font-weight:780}
+body.christmas .menu .arena-heading h1 span{background:linear-gradient(100deg,#167af0,#9865ce 65%,#c6748e);background-clip:text;-webkit-background-clip:text;color:transparent}
+body.christmas .description{color:#536b84;font-size:15px!important;line-height:1.55}
+body.christmas .gift-dates{color:#597088;font-size:13px;margin:12px 0 9px}
+body.christmas .christmas-gift{flex-basis:160px;border-radius:26px;background:linear-gradient(145deg,#fff4f3d9,#f4e3e7d9);border:1px solid #fff;color:#6b3242;box-shadow:0 5px 16px #83344812,inset 0 1px #fff}
+body.christmas .christmas-gift span{color:#784d57;font-size:13px}
+body.christmas .christmas-gift[data-status="claimed"]{background:#e2f5eadd;color:#22583b;border-color:#fff}
+body.christmas .christmas-gift[data-status="claimed"] span{color:#276446}
+body.christmas .gift-message{color:#244b36;background:#e6f8e9;border-color:#9bbfa7}
+body.christmas #app>header{left:22px;right:22px;top:15px;border-radius:30px;background:#eff7ffb8;border:1px solid #ffffffe0;box-shadow:0 8px 30px #17375117;backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);padding:11px 18px}
+body.christmas .brand{color:#29455f}
+body.christmas .brand-mark{color:#267ef5}
+body.christmas .utility{color:#2e506e;background:#ffffff8c;border:1px solid #ffffffc0;border-radius:50px;box-shadow:0 2px 8px #17375109}
+body.christmas .utility:hover{background:#fff}
+body.christmas .music-active{color:#096acb;background:#e4efffcf}
+body.christmas .ios-section{padding:17px;border-radius:25px;border:1px solid #ffffffa6;background:#ffffff71;margin:16px 0;box-shadow:0 2px 8px #18406206}
+body.christmas .ios-section-title{font-size:21px;letter-spacing:-.7px;margin:0 0 16px;font-weight:750}
+body.christmas .roster-label{font-size:14px;color:#4f647d;font-weight:650;letter-spacing:0;text-transform:none;margin-bottom:13px}
+body.christmas .hero-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0}
+body.christmas .hero-choice{border-radius:20px;padding:7px 4px 10px!important;border:1px solid #ffffffec;background:linear-gradient(150deg,#fff8,#dbe7f24d);color:#233b54;box-shadow:0 3px 7px #3a5b7508;transition:transform .18s,background .18s,box-shadow .18s}
+body.christmas .hero-choice:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 18px #3a5b7514}
+body.christmas .hero-choice.locked{background:#e6edf582;border:1px solid #fff9}
+body.christmas .hero-choice.locked canvas{opacity:.7}
+body.christmas .hero-choice[aria-pressed=true]{background:#e6f1ff;border:2px solid #4497ff;box-shadow:0 0 0 3px #ffffff90}
+body.christmas .hero-choice[aria-pressed=true]::after{top:7px;right:7px;display:grid;place-items:center;width:16px;height:16px;color:#fff;background:#1680f5;border-radius:50%;font-size:11px}
+body.christmas .hero-choice strong{font-size:12px;min-height:31px;color:#253d57}
+body.christmas .hero-choice small,body.christmas .hero-choice.locked small{color:#61728b;font-size:11px}
+body.christmas .hero-choice canvas{width:70px!important;height:72px!important}
+body.christmas .hero-info{margin:12px 0 0!important;background:#e9f2ff;color:#315d83;border:1px solid #d5e4f6;border-radius:14px;font-size:14px;padding:12px;line-height:1.5}
+body.christmas .promo-ribbon{background:linear-gradient(100deg,#f26b8a,#d44768);color:white;box-shadow:none;font-size:10px;border-radius:0 13px 0 11px}
+body.christmas .identity-heading{color:#60748a;letter-spacing:1px;margin-top:18px}
+body.christmas .identity-heading button,body.christmas #accountBtn{border:0;background:#ffffff8c;color:#0870d1;border-radius:20px;padding:8px 12px}
+body.christmas .combat-card{background:#ffffff8c;border:1px solid #fff;border-radius:22px;box-shadow:0 3px 12px #16405d08;color:#243b54;margin:8px 0 10px;padding:15px}
+body.christmas .combat-card dt{color:#6b7b90;font-size:12px;letter-spacing:0}
+body.christmas .combat-card dd{color:#203b58;font-size:16px}
+body.christmas .combat-card.admin-card{background:linear-gradient(115deg,#fff6e3d9,#fffafaad);border-color:#f8d7a7}
+body.christmas .combat-card .combat-wins dd{color:#2778ce}
+body.christmas .community-actions{display:flex;gap:8px}
+body.christmas .community-actions button{background:#ffffff8a;border:1px solid #fff;border-radius:18px;color:#3774ac;font-size:13px;min-height:40px;padding:9px 13px;box-shadow:none}
+body.christmas .community-actions button:hover{background:#fff}
+body.christmas .wallet-row{margin:16px 0;gap:10px}
+body.christmas .coin-balance{color:#88622b;font-size:14px;background:#fff2d6c9;border:1px solid #fff;border-radius:20px;padding:10px 15px}
+body.christmas .coin-balance strong{color:#765016;font-size:22px}
+body.christmas .wallet-row #shopBtn{color:#fff;background:#1485f6;border:0;box-shadow:0 6px 16px #1688f52b;border-radius:18px;font-size:14px;padding:13px 17px}
+body.christmas .difficulty{background:#ecf1f7;padding:10px 12px;border-radius:16px;color:#445f78;font-size:14px;align-items:center;margin:0}
+body.christmas .difficulty select{background-color:#fff;color:#263e57;border:0;border-radius:12px;font-size:14px;min-height:40px;box-shadow:0 1px 5px #1d38530b}
+body.christmas .cpu-note{font-size:13px;color:#61748c;line-height:1.5;margin:10px 2px 14px}
+body.christmas .primary{color:white;background:#087cf5;box-shadow:0 6px 16px #087cf526;border:0;border-radius:18px;font-weight:700}
+body.christmas .primary:hover{background:#0870df}
+body.christmas .secondary{border-radius:18px;border:1px solid #cedce9;background:#ffffffa8;color:#284f73;box-shadow:none}
+body.christmas .secondary:hover{background:#e8f2ff;color:#1c5f9a}
+body.christmas .mode-grid{gap:9px;grid-template-columns:1.3fr 1fr}
+body.christmas .mode-grid button{font-size:14px;padding:14px;min-height:52px}
+body.christmas .extra-modes{gap:9px;margin-top:9px}
+body.christmas .extra-modes button{background:#edf3fa;border:0;border-radius:18px;color:#294c6c;padding:14px 12px;font-size:14px}
+body.christmas .extra-modes small{color:#607895;font-size:12px;line-height:1.5}
+body.christmas .online-entry{background:#f1edfc;color:#7052a2;border:0;border-radius:18px;min-height:46px;font-size:14px}
+body.christmas .net-mini,body.christmas #saveNote,body.christmas .build-version{color:#697e94}
+body.christmas .game-updates{border-color:#5977912e}
+body.christmas .game-updates button{background:#ffffff83;color:#246da7;border:0;border-radius:15px;padding:8px 12px}
+body.christmas .scene-caption{background:#f2f8ffb8;color:#244c70;border:1px solid #fff;border-radius:26px;box-shadow:0 8px 24px #234d6712}
+body.christmas .scene-caption small{color:#496e8e}
+body.christmas .shade{background:#17344935;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.christmas .dialog{background:linear-gradient(140deg,#f9fcfff2,#eaf2faf0);border:1px solid #fff;border-radius:32px;color:#20384f;box-shadow:0 30px 90px #0e324c3b;backdrop-filter:blur(32px) saturate(1.6);-webkit-backdrop-filter:blur(32px) saturate(1.6)}
+body.christmas .dialog h2,body.christmas .dialog h3,body.christmas .dialog h4{color:#20384f}
+body.christmas .dialog p,body.christmas .dialog label,body.christmas .dialog small,body.christmas .controls-list,body.christmas .dialog .net-label{color:#526b83}
+body.christmas .dialog .small-label{color:#4976a1!important}
+body.christmas .dialog input,body.christmas .dialog select,body.christmas .dialog textarea,body.christmas .account-dialog input,body.christmas .account-dialog select{background:#fff!important;color:#233c56!important;border:1px solid #c8d8e6!important;border-radius:14px!important}
+body.christmas .dialog .account-hint{color:#506c86}
+body.christmas .dialog kbd{background:#e6eff9;color:#305271;border-color:#aabed2}
+body.christmas .tip{border-color:#a7bacd}
+body.christmas .shop-hero,body.christmas .upgrade-card{background:#ffffffa3;border:1px solid #fff;border-radius:24px;box-shadow:0 4px 16px #214c6d09;color:#29455e}
+body.christmas .price{color:#8e6429}
+body.christmas .price del{color:#8c99a6}
+body.christmas .sale-badge{background:#ffe5ed;color:#b43c67}
+body.christmas .holiday-banner{background:linear-gradient(120deg,#fce7e9,#fff3df);border:1px solid #fff;color:#76565b;border-radius:22px}
+body.christmas .holiday-banner strong{color:#9e3b57}
+body.christmas .holiday-seal{color:#8c5c37;background:#fff9e9}
+body.christmas .upgrade-card h4 span{color:#207ac6}
+body.christmas #shopMessage{color:#167150}
+body.christmas .tour-steps li{background:#fff9;border-color:#d7e3ed;color:#244b6a;border-radius:17px}
+body.christmas .tour-steps small{color:#617b90}
+body.christmas .tour-steps .current{background:#e3efff;border-color:#57a1f4}
+body.christmas .round-number{background:#deeafa;color:#3a73a8}
+body.christmas .champion-prize{background:#fff1cf;color:#795b23;border-radius:17px}
+body.christmas .local-selects label{color:#496780}
+body.christmas .local-selects select{background:#fff;color:#234862;border-color:#cadce9;border-radius:15px}
+body.christmas .coin-notice{background:#eef9e9;color:#2e593b;border:1px solid #c3dbc2;border-radius:21px}
+body.christmas .coin-notice h3,body.christmas .coin-notice li{color:#2e593b}
+body.christmas .coin-notice button{color:#28703c;background:#fff;border:0;border-radius:16px}
+body.christmas .ranking-table,body.christmas .admin-results{color:#365575}
+body.christmas .ranking-table th{color:#6f8198}
+body.christmas .ranking-table td{border-color:#cfdeea}
+body.christmas .admin-player{background:#fff9;color:#254561;border-color:#d3dfea;border-radius:16px}
+body.christmas .admin-player small{color:#637d94}
+body.christmas .result-score{border-color:#c3d6e5;color:#496b86}
+body.christmas .result-score strong{color:#0874d1}
+body.christmas #app.playing>header{background:#eaf4ffd6}
+body.christmas .ui-prism-bloom{opacity:.55}
+body.christmas .ui-dialog-sheen{opacity:.28}
+@media(min-width:1000px){.hero-picker{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:850px){.menu{padding:96px 20px 30px}
+body.christmas .menu-content{padding:24px;width:650px}
+body.christmas .menu .arena-heading h1{font-size:48px}
+body.christmas .hero-picker{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){#app>header{left:10px;right:10px;top:10px;padding:10px;border-radius:25px}
+body.christmas .utility{border-radius:50%;padding:8px}
+body.christmas .menu{padding:88px 10px 24px}
+body.christmas .menu-content{padding:19px 15px;border-radius:30px}
+body.christmas .menu .eyebrow{font-size:9px;letter-spacing:.8px;gap:7px}
+body.christmas .menu .eyebrow span{font-size:9px;padding:5px 8px}
+body.christmas .menu .arena-heading h1{font-size:clamp(28px,9vw,42px)!important;letter-spacing:-1.6px}
+body.christmas .christmas-gift{flex-basis:140px;padding:10px 7px;border-radius:23px}
+body.christmas .christmas-gift strong{font-size:14px}
+body.christmas .christmas-gift span{font-size:12px}
+body.christmas .gift-dates{font-size:12px;line-height:1.5}
+body.christmas .ios-section{padding:12px;border-radius:23px}
+body.christmas .hero-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.christmas .hero-choice{border-radius:17px}
+body.christmas .hero-choice canvas{width:63px!important;height:65px!important}
+body.christmas .hero-choice strong{font-size:12px;min-height:30px}
+body.christmas .hero-choice small{font-size:10px}
+body.christmas .promo-ribbon{font-size:9px}
+body.christmas .combat-card{padding:13px 10px}
+body.christmas .combat-card dt{font-size:10px}
+body.christmas .combat-card dd{font-size:14px}
+body.christmas .wallet-row{flex-wrap:wrap}
+body.christmas .wallet-row #shopBtn{padding:12px;font-size:13px}
+body.christmas .coin-balance{padding:10px;font-size:13px}
+body.christmas .coin-balance strong{font-size:20px}
+body.christmas .difficulty{align-items:flex-start}
+body.christmas .difficulty select{width:100%}
+body.christmas .mode-grid{grid-template-columns:1fr}
+body.christmas .extra-modes{grid-template-columns:1fr}
+body.christmas .dialog{border-radius:28px}
+body.christmas .shop-hero{border-radius:23px}
+body.christmas .dialog h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.hero-choice{transition:none}
+body.christmas .hero-choice:hover{transform:none}}
+
+body.christmas .upgrade-sale{color:#54718b!important}body.christmas .store-note{color:#5d7189!important}body.christmas .shop-hero p b{color:#2c618d}body.christmas .local-player h3{color:#2877b6}body.christmas .local-player:nth-child(2) h3{color:#ac6727}
+
+/* Owned roster and themed store collections. */
+body.christmas .hero-choice[hidden]{display:none!important}
+body.christmas .shop-collection{margin:22px 0;padding:20px;border-radius:28px;border:1px solid #fff;background:linear-gradient(145deg,#fff9,#e5f1fb87);box-shadow:0 10px 24px #5474930a}
+body.christmas .collection-christmas{background:linear-gradient(125deg,#fff8ebbb,#e6f4f1b3 52%,#edf6ffb3);border-color:#fffdf2}
+body.christmas .collection-potter{background:linear-gradient(130deg,#efe8ffb3,#f1effbcc 50%,#e0e9f8b3)}
+body.christmas .collection-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 20px}
+body.christmas .collection-heading h3{margin:0 0 6px;font-size:23px;line-height:1.2;color:#233e57;letter-spacing:-.6px}
+body.christmas .collection-heading p{margin:0;color:#61768a;font-size:14px;line-height:1.5}
+body.christmas .collection-count{flex-shrink:0;background:#ffffffa8;padding:8px 11px;border-radius:16px;color:#577188;font-size:12px;border:1px solid #fff}
+body.christmas .shop-collection .shop-heroes{margin:0}
+body.christmas .collection-potter .shop-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){body.christmas .shop-collection{padding:14px;margin:18px 0;border-radius:23px}body.christmas .collection-heading{display:block;margin-bottom:16px}body.christmas .collection-heading h3{font-size:21px}body.christmas .collection-count{display:inline-block;margin-top:8px}body.christmas .collection-potter .shop-heroes{grid-template-columns:1fr}body.christmas .shop-collection .shop-hero{padding:14px;gap:10px}}
+
+/* Seasonal collection announcement and individual fighter upgrades. */
+body.christmas .collection-potter{position:relative;isolation:isolate;overflow:hidden}
+body.christmas .potter-lightning{position:absolute;width:260px;height:490px;right:5%;top:-20px;opacity:.5;transform:rotate(12deg);pointer-events:none;filter:drop-shadow(0 0 24px #fff1a7aa);z-index:0}
+body.christmas .collection-potter>.collection-heading,body.christmas .collection-potter>.shop-heroes{position:relative;z-index:1}
+body.christmas .collection-announcement{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 19px;margin:0 0 20px;border-radius:20px;background:linear-gradient(115deg,#fff1d7e8,#ffe4e9e3);border:1px solid #fff9;color:#793c48}
+body.christmas .collection-announcement strong{display:block;font-size:16px;line-height:1.4}
+body.christmas .collection-announcement span{display:block;margin-top:5px;font-size:13px;line-height:1.5;color:#8b5660}
+body.christmas .collection-announcement b{flex-shrink:0;border-radius:14px;padding:10px 12px;background:#b84361;color:#fff;font-size:13px;line-height:1.3}
+body.christmas .upgrade-target{display:flex;align-items:center;gap:18px;margin:18px 0;padding:16px 20px;border:1px solid #fff;border-radius:24px;background:linear-gradient(120deg,#e1f1ffe6,#ffffffb3);color:#284359}
+body.christmas .upgrade-target canvas{width:75px;height:100px;flex-shrink:0;filter:drop-shadow(0 7px 8px #47789933)}
+body.christmas .upgrade-target>div{flex:1;min-width:0}
+body.christmas .upgrade-target label{display:block;font-size:14px;font-weight:700;margin-bottom:8px;color:#365c7c}
+body.christmas .upgrade-target select{display:block;width:100%;min-height:44px;background:#fff;color:#203d58;border:1px solid #b2cde5;border-radius:13px;padding:10px 35px 10px 12px;font:inherit;font-size:16px}
+body.christmas .upgrade-target p{font-size:13px;line-height:1.5;margin:8px 0 0;color:#526c82}
+@media(max-width:700px){body.christmas .collection-announcement{display:block;padding:15px}body.christmas .collection-announcement b{display:inline-block;margin-top:12px}body.christmas .potter-lightning{width:190px;height:390px;right:-20px;top:15px}body.christmas .upgrade-target{gap:10px;padding:13px}body.christmas .upgrade-target canvas{width:60px;height:80px}}
+
+/* Battle card: wallet balance and lifetime rewards remain distinct. */
+body.christmas .combat-card{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+body.christmas .combat-card .combat-money{padding-top:13px;border-top:1px solid #203b581c}
+body.christmas .combat-card .combat-money dt{font-size:14px;line-height:1.35;min-height:38px}
+body.christmas .combat-card .combat-money dd{font-size:21px;font-variant-numeric:tabular-nums;color:#1760a8;letter-spacing:-.4px}
+body.christmas .combat-card #combatCoins{color:#8b5a0e}
+body.christmas .combat-earnings-note{font-size:12px;line-height:1.5;color:#51667c;margin:0 3px 14px}
+@media(max-width:520px){body.christmas .combat-card{grid-template-columns:repeat(2,minmax(0,1fr))}body.christmas .combat-card .combat-name{grid-column:1/-1}body.christmas .combat-card .combat-wins{text-align:left}body.christmas .combat-card .combat-money:last-child{grid-column:1/-1}body.christmas .combat-card .combat-money:last-child dt{min-height:0}body.christmas .combat-card .combat-money dd{font-size:20px}}
+
+/* Tournament-earned cards use the highest milestone reached by this account. */
+body.christmas .combat-card[data-rank="volcano"]{--rank-art:url('battle-cards/volcano.png');--rank-accent:#ffb56e;--rank-base:#201119;--rank-border:#fb8d41}
+body.christmas .combat-card[data-rank="ice"]{--rank-art:url('battle-cards/ice.png');--rank-accent:#a3f6ff;--rank-base:#052a3a;--rank-border:#88ecff}
+body.christmas .combat-card[data-rank="pro"]{--rank-art:url('battle-cards/pro.png');--rank-accent:#d4ff91;--rank-base:#17280b;--rank-border:#a4f72e}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]){background-color:var(--rank-base);background-image:linear-gradient(180deg,transparent 0,transparent 65px,var(--rank-base) 190px),var(--rank-art);background-position:top center;background-size:100% 100%,100% auto;background-repeat:no-repeat;border:2px solid var(--rank-border);box-shadow:0 6px 22px #19344a24,inset 0 0 0 2px #ffffff10;padding:18px;row-gap:16px}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"])::before{display:none}
+body.christmas .combat-card .combat-rank{grid-column:1/-1;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 8px}
+body.christmas .combat-card .combat-rank dt{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;text-shadow:0 1px 5px #000;margin-bottom:5px}
+body.christmas .combat-card .combat-rank dd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;text-shadow:0 2px 6px #000}
+body.christmas .combat-card #combatRankName{font-size:25px;font-weight:850;letter-spacing:-.3px;color:var(--rank-accent)}
+body.christmas .combat-card #combatRankThreshold{font-size:12px;font-weight:600;color:#f4f9ff}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]) dt{color:#e0eaf3}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]) dd{color:#fff}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]) .combat-money{border-top-color:#ffffff30}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]) .combat-money dd,body.christmas .combat-card[data-rank]:not([data-rank="classic"]) #combatWins{color:var(--rank-accent)}
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]) #combatStatus{color:#fff}
+body.christmas .combat-card.admin-card[data-rank]:not([data-rank="classic"]) #combatStatus{color:#ffe49e}
+@media(max-width:520px){body.christmas .combat-card[data-rank]:not([data-rank="classic"]){padding:14px;background-image:linear-gradient(180deg,transparent 0,var(--rank-base) 145px),var(--rank-art)}body.christmas .combat-card .combat-rank{min-height:100px;padding-bottom:0}body.christmas .combat-card .combat-rank dd{gap:4px;display:block}body.christmas .combat-card #combatRankThreshold{display:block;margin-top:3px}}
+
+body.christmas .combat-card[data-rank]:not([data-rank="classic"]) #combatCoins{color:var(--rank-accent)}
+body.christmas .combat-card[data-rank="volcano"]:not([data-rank="classic"]){background-size:100% 100%,100% 190px}
+@media(max-width:520px){body.christmas .combat-card[data-rank="volcano"]:not([data-rank="classic"]){background-size:100% 100%,100% 145px}}
+
+/* Clear surfaces: the arena stays sharp behind every menu and control. */
+body.christmas #app :is(header,footer,.menu,.menu-content,.ios-section,.shade,.dialog,
+ .scene-caption,.combat-card[data-rank="classic"],.hero-choice,.hero-info,.coin-balance,
+ .difficulty,.shop-collection,.shop-hero,.upgrade-card,.upgrade-target,.collection-count,
+ .collection-announcement,.collection-announcement b,.holiday-banner,.holiday-seal,
+ .sale-badge,.promo-ribbon,.price,.eyebrow span,.tour-steps li,.round-number,.champion-prize,
+ .ranking-table thead th,.my-ranking,.local-label,.local-player,.player-result,.admin-player,
+ .gift-panel,.gift-message,.coin-notice,.account-choice,#recoveryCode,#netStatus,
+ .fighter-card,.match-info,#survivalHud,kbd,button,input,select,textarea){
+ background:transparent!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:none!important;
+}
+body.christmas #app :is(.menu-content,.dialog,.shop-hero,.combat-card)::before{display:none}
+body.christmas #app :is(header,footer,.menu,.shade,.scene-caption,#hud,#survivalHud,#touch),
+body.christmas #app :is(header,footer,.menu,.shade,.scene-caption,#hud,#survivalHud,#touch) :is(h1,h2,h3,h4,p,span,small,strong,b,em,del,label,dt,dd,li,th,td,output,summary,button,input,select,textarea,kbd){
+ color:#102c45!important;
+ paint-order:stroke fill;-webkit-text-stroke:1.5px #f4faff;
+ text-shadow:0 1px 3px #ffffffbf;
+}
+body.christmas #app :is(button,input,select,textarea){border:1px solid #274b739e!important}
+body.christmas #app :is(button,input,select,textarea):focus-visible{outline:3px solid #066cce;outline-offset:4px}
+body.christmas #app :is(.primary,#shopBtn){border:2px solid #0871d8!important;color:#034e9b!important}
+body.christmas #app :is(.hero-choice,.player-result)[aria-pressed=true]{border:2px solid #0871d8!important;outline:2px solid #ffffffb3;outline-offset:1px}
+body.christmas #app :is(.sale-badge,.promo-ribbon,.collection-announcement b){border:1px solid #9c245a;color:#8f164a!important}
+body.christmas #app :is(.coin-balance strong,.price){color:#72400a!important}
+body.christmas #app input::placeholder,body.christmas #app textarea::placeholder{color:#35536b;opacity:1}
+body.christmas #app .menu .arena-heading h1 span{background:none;color:#075db6!important}
+body.christmas #app .hero-choice[aria-pressed=true]::after{background:transparent;color:#075db6;text-shadow:0 0 4px white}
+/* Only the active dialog is shown, so transparent layers cannot overlap text. */
+body.christmas #app:has(>.shade:not([hidden]))>:is(.menu,.scene-caption,header,footer,#hud,#survivalHud){visibility:hidden}
+/* Earned artwork is content; its lettering keeps the card's original contrast. */
+body.christmas #app .combat-card[data-rank]:not([data-rank="classic"]) :is(dt,dd,span,strong){color:#f4f9ff!important;-webkit-text-stroke:0;text-shadow:0 1px 4px #000}
+body.christmas #app .combat-card[data-rank]:not([data-rank="classic"]) :is(#combatRankName,#combatWins,.combat-money dd){color:var(--rank-accent)!important}
+@media(hover:hover){body.christmas #app button:not(:disabled):hover{border-color:#0871d8!important;outline:1px solid #ffffffbf;outline-offset:2px}}
+
+/* Thin frosted ice: keep the scene visible, soften it behind the main panels. */
+body.christmas #app :is(header,.menu-content,.dialog,.scene-caption,#hud .fighter-card,#hud .match-info,#survivalHud){
+ background:linear-gradient(135deg,#f5fcff7a,#d8ecf74d)!important;
+ backdrop-filter:blur(13px) saturate(1.15)!important;-webkit-backdrop-filter:blur(13px) saturate(1.15)!important;
+ border-color:#ffffffd9;box-shadow:inset 0 1px 1px #fff,0 12px 35px #153d5d24!important;
+}
+body.christmas #app :is(.ios-section,.combat-card[data-rank="classic"],.shop-collection,.shop-hero,.upgrade-card,.upgrade-target,.gift-panel,.local-player,.battle-card-controls){
+ background:#eff9ff29!important;box-shadow:inset 0 1px #ffffff80!important;
+}
+body.christmas #app :is(button,input,select,textarea){background:#f5fbff29!important}
+body.christmas #app :is(.primary,#shopBtn,.hero-choice[aria-pressed=true]){background:#d7eeff4d!important}
+body.christmas #app .shade{background:#15395314!important}
+body.christmas #app :is(header,footer,.menu,.shade,.scene-caption,#hud,#survivalHud,#touch),
+body.christmas #app :is(header,footer,.menu,.shade,.scene-caption,#hud,#survivalHud,#touch) :is(h1,h2,h3,h4,p,span,small,strong,b,em,del,label,dt,dd,li,th,td,output,summary,button,input,select,textarea,kbd){
+ -webkit-text-stroke:0;text-shadow:0 1px 2px #ffffff80;
+}
+body.christmas #app .combat-card[data-rank]:not([data-rank="classic"]) :is(dt,dd,span,strong,small){text-shadow:0 1px 4px #000}
+.battle-card-controls{border:1px solid #fff9;border-radius:20px;padding:14px 16px;margin:12px 0}
+.battle-card-controls label,.card-gift-controls label{display:block;font-size:14px;font-weight:650;margin-bottom:9px}
+.battle-card-controls select,.card-gift-controls select{display:block;width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;border-radius:12px}
+.battle-card-controls p{margin:8px 0 0;font-size:14px;line-height:1.55}
+.battle-card-controls p:empty{display:none}
+.card-gift-controls{margin-top:22px;padding-top:20px;border-top:1px solid #6487a53d}
+.card-gift-controls button{width:100%;margin-top:12px}
+body.christmas #app #combatCard[data-rank]:not([data-rank="classic"]) :is(dt,dd,span,strong,small){color:#f4f9ff!important;text-shadow:0 1px 4px #000}
+body.christmas #app #combatCard[data-rank]:not([data-rank="classic"]) :is(#combatRankName,#combatWins,.combat-money dd){color:var(--rank-accent)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.christmas #app :is(header,.menu-content,.dialog,.scene-caption){background:#e8f4ffe6!important}}
+
+/* Two activity counters complete the combat card; the Star Wars pair stays together. */
+body.christmas #app .collection-star-wars .shop-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.christmas #app .combat-plays dt{min-height:0}
+@media(min-width:521px){body.christmas #app .combat-plays:last-child{grid-column:span 2}}
+@media(max-width:520px){body.christmas #app .combat-card .combat-money:last-child{grid-column:auto}body.christmas #app .combat-card .combat-money:has(#combatTournamentCoins){grid-column:1/-1}}
+@media(max-width:700px){body.christmas #app .collection-star-wars .shop-heroes{grid-template-columns:1fr}}
+
+/* Gift countdown: a single smoky glass capsule with tabular digits. */
+body.christmas #app .gift-countdown-wrap{margin:16px 0 10px;text-align:right}
+body.christmas #app #giftCountdownLabel{margin:0 12px 8px;font-size:14px;color:#294a63!important}
+body.christmas #app .gift-countdown{display:inline-grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:15px;min-width:330px;max-width:100%;padding:16px 27px;border:1px solid #ffffff50;border-radius:999px;background:linear-gradient(115deg,#182a32d9,#34434dba)!important;box-shadow:inset 0 1px #ffffff18,0 6px 20px #17314014;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.christmas #app .gift-countdown div{display:grid;gap:4px;text-align:center;min-width:56px}
+body.christmas #app .gift-countdown strong{font-size:27px;font-weight:750;line-height:1.15;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:#fff!important}
+body.christmas #app .gift-countdown span{font-size:11px;letter-spacing:.5px;color:#c5d0d5!important}
+body.christmas #app .gift-countdown b{font-size:20px;font-weight:400;color:#b9c9d0!important;align-self:start;padding-top:1px}
+body.christmas #app .promotion-controls{border-top:1px solid #ffffffb3;margin-top:18px;padding-top:18px}
+body.christmas #app .promotion-controls label{display:block;font-weight:700;margin-bottom:8px}
+body.christmas #app .promotion-controls select{width:100%;padding:12px;border-radius:14px;font:inherit}
+body.christmas #app #adminRoleHelp{line-height:1.5;font-size:14px;margin:10px 0}
+@media(max-width:520px){body.christmas #app .gift-countdown-wrap{text-align:center}body.christmas #app .gift-countdown{width:100%;min-width:0;padding:14px 18px;gap:10px}body.christmas #app .gift-countdown div{min-width:0}body.christmas #app .gift-countdown strong{font-size:25px}body.christmas #app .gift-countdown span{font-size:10px}}
+
+/* Preserve light timer digits against the dark glass capsule. */
+body.christmas #app #giftCountdown :is(strong,span,b){color:#fff!important;text-shadow:0 1px 2px #0006}
+body.christmas #app #giftCountdown :is(span,b){color:#d5dfe5!important}
+
+/* Combat bonuses stay compact and never intercept the controls. */
+body.christmas #app #bonusHud{position:absolute;z-index:7;left:22px;bottom:84px;max-width:min(340px,calc(100% - 44px));padding:12px 16px;border:1px solid #fff9;border-radius:20px;background:#142b3ce6;backdrop-filter:blur(12px);pointer-events:none;color:#fff;text-shadow:none}
+body.christmas #app #bonusHud strong{display:block;font-size:15px;color:#fff!important}
+body.christmas #app #bonusPickupHint{display:block;margin-top:5px;font-size:13px;line-height:1.4;color:#d7e8f4!important}
+body.christmas #app #bonusEffects{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+body.christmas #app #bonusEffects:empty{display:none}
+body.christmas #app #bonusEffects .bonus-effect{border:1px solid var(--bonus-color);color:var(--bonus-color)!important;font-size:13px;padding:4px 8px;border-radius:10px}
+body.christmas #app .bonus-guide{font-size:14px;line-height:1.5;margin:12px 0}
+body.christmas #app:has(>.shade:not([hidden]))>#bonusHud{visibility:hidden}
+@media(max-width:600px){body.christmas #app #bonusHud{left:12px;bottom:104px;max-width:calc(100% - 24px);padding:8px 12px;border-radius:15px}body.christmas #app #bonusHud strong{font-size:14px}body.christmas #app #bonusPickupHint{font-size:12px}}
+
+/* Role cards use the exact supplied images, without cropping their lettering. */
+body.christmas #app #combatCard[data-rank="admin"]{--rank-art:url('battle-cards/admin.png');--rank-accent:#ffe49e;--rank-base:#080808;--rank-border:#eebd46}
+body.christmas #app #combatCard[data-rank="subadmin"]{--rank-art:url('battle-cards/subadmin.png');--rank-accent:#ffe49e;--rank-base:#080808;--rank-border:#eebd46}
+body.christmas #app #combatCard:is([data-rank="admin"],[data-rank="subadmin"]){background:#080808!important}
+#combatRoleArt{grid-column:1/-1;width:100%;height:clamp(150px,30vw,230px);background:var(--rank-art) center/contain no-repeat}
+body.christmas #app #combatCard:is([data-rank="admin"],[data-rank="subadmin"]) .combat-rank{min-height:0;padding:0}
+
+/* Fighter cards and mode counters share a flow layout at every screen width. */
+#hud{display:grid;grid-template-columns:minmax(0,320px) minmax(150px,230px) minmax(0,320px);gap:8px 14px;align-items:start;justify-content:space-between}
+#hud .fighter-card{min-width:0;width:100%;grid-row:1 / span 2;grid-column:1}
+#hud .fighter-card.rival{grid-column:3}
+#hud .match-info{grid-row:1;grid-column:2;width:100%;max-width:none;min-width:0;padding:10px 12px;font-size:12px;letter-spacing:.8px;overflow-wrap:anywhere}
+#hud .match-info strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud .fighter-name{font-size:12px;line-height:1.35;letter-spacing:.6px;overflow-wrap:anywhere}
+#hud .power-status{gap:6px;flex-wrap:wrap;font-size:12px;line-height:1.35}
+#hud .power-status span{min-width:0;overflow-wrap:anywhere}
+#hud .power-status strong{font-size:12px}
+#hud :is(#survivalHud,#bossHud){position:static;transform:none;grid-column:2;grid-row:2;width:100%;max-width:100%;margin:0;padding:8px 12px;min-width:0;overflow-wrap:anywhere}
+#hud #bossHud{font-size:13px}
+body.christmas #app #hud #bossHud :is(strong,small){color:#fff4d2!important;text-shadow:none}
+body.christmas #app #hud .fighter-name,body.christmas #app #hud .lives{color:#215b44}
+body.christmas #app #hud .rival :is(.fighter-name,.lives){color:#71390c}
+body.christmas #app #hud{--damage-low:#173b51;--damage-medium:#7c4805;--damage-high:#a72c25}
+#hud #survivalPending:empty{display:none}
+/* A dedicated status badge leaves the power charge readable during an effect. */
+#hud .fighter-condition{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:7px 9px;border:1px solid #fff9;border-left:3px solid #7d58bc;border-radius:10px;background:#eee7fff0;line-height:1.35;letter-spacing:0;text-align:left;overflow-wrap:anywhere}
+#hud .fighter-condition[data-effect=protected]{background:#fff1cbea;border-left-color:#ac6c0b}
+#hud .fighter-condition[data-effect=return]{background:#e2eff7ed;border-left-color:#377ea5}
+#hud .fighter-condition[data-effect=out]{background:#efdee4ef;border-left-color:#9c4a5b}
+body.christmas #app #hud .fighter-condition :is(strong,span){color:#29354a!important;text-shadow:none!important;font-size:12px}
+#hud .fighter-condition strong{font-weight:750}
+#hud .fighter-condition span{font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ #hud{top:86px;width:calc(100% - 24px);grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #hud .match-info{grid-column:1 / -1;grid-row:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:5px 10px;border-radius:12px;font-size:12px;letter-spacing:.5px}
+ #hud .match-info strong{font-size:16px;line-height:1.2;letter-spacing:1px;margin:0}
+ #hud .fighter-card{grid-column:1;grid-row:2;padding:9px 11px}
+ #hud .fighter-card.rival{grid-column:2}
+ #hud .fighter-name{min-height:2.7em}
+ #hud .power-status{display:flex;align-items:flex-start;flex-direction:column;gap:3px;margin-top:5px}
+ #hud .fighter-card.rival .power-status{flex-direction:column;align-items:flex-end}
+ #hud .power-status span{min-height:2.7em}
+ #hud .damage{font-size:28px;margin:2px 0}
+ #hud .damage small{font-size:18px}
+ #hud .lives{font-size:13px;letter-spacing:4px}
+ #hud :is(#survivalHud,#bossHud){grid-column:1 / -1;grid-row:3;justify-self:center;width:min(100%,460px)}
+ #hud #survivalHud{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;text-align:left}
+ #hud #survivalHud strong{font-size:14px}
+ #hud #survivalHud progress{grid-column:1 / -1;grid-row:2;margin:0}
+ #hud #survivalPending{grid-column:1 / -1}
+}
+@media(max-height:560px) and (min-width:701px){
+ #hud{top:80px;width:calc(100% - 24px);gap:6px 12px}
+ #hud .fighter-card{padding:7px 10px}
+ #hud .damage{font-size:26px;margin:2px 0}
+ #hud .power-status{margin-top:5px}
+}
+
+/* In a short landscape window, reserve the centre for the actual fight. */
+@media(max-height:560px) and (min-width:560px) and (orientation:landscape){
+ body.christmas #app.playing>header{top:6px;left:12px;right:12px;padding:3px 10px;border-radius:18px}
+ #app.playing>header .utility{min-height:44px;min-width:44px;padding:8px}
+ #app.playing>header .brand{font-size:12px;letter-spacing:1px;gap:7px}
+ #app.playing>header .top-actions{gap:6px}
+ #app.playing #hud{top:64px;width:calc(100% - 24px);grid-template-columns:minmax(0,1fr) minmax(120px,180px) minmax(0,1fr);gap:5px 8px}
+ #app.playing #hud .fighter-card{display:grid;grid-template-columns:1fr auto;grid-column:1;grid-row:1 / span 2;padding:6px 9px;gap:3px 6px;border-radius:14px;align-items:center}
+ #app.playing #hud .fighter-card.rival{grid-column:3}
+ #app.playing #hud .fighter-name{grid-column:1 / -1;min-height:0;line-height:1.3}
+ #app.playing #hud .damage{grid-column:1;grid-row:2;font-size:26px;margin:0;text-align:left}
+ #app.playing #hud .damage small{font-size:18px}
+ #app.playing #hud .lives{grid-column:2;grid-row:2;font-size:13px;letter-spacing:3px}
+ #app.playing #hud .power-status{grid-column:1 / -1;display:flex;flex-direction:row;align-items:center;gap:2px 6px;margin:0;line-height:1.3}
+ #app.playing #hud .power-status span{min-height:0}
+ #app.playing #hud .power-track{grid-column:1 / -1;margin-top:1px}
+ #app.playing #hud .fighter-condition{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;margin-top:1px;padding:3px 6px}
+ #app.playing #hud .match-info{grid-column:2;grid-row:1;display:block;padding:5px 8px;border-radius:12px;font-size:12px;line-height:1.3;letter-spacing:.3px}
+ #app.playing #hud .match-info strong{font-size:16px;line-height:1.2;letter-spacing:1px;margin:0 0 3px}
+ #app.playing #hud :is(#survivalHud,#bossHud){grid-column:2;grid-row:2;display:block;width:100%;padding:5px 8px;border-radius:12px;text-align:center}
+ #app.playing #hud #survivalHud strong{font-size:14px}
+ #app.playing #hud :is(#survivalHud,#bossHud) progress{display:block;height:8px;margin:4px 0 0}
+ #app.playing #hud #bossHud small{margin:2px 0}
+ #app.playing footer{left:12px;right:12px;bottom:8px;padding:5px 9px;border-radius:12px}
+ #app.playing footer .key-guide{gap:9px;font-size:12px}
+ #app.playing footer .extra{display:none}
+ #app.playing:has(#trainingToolbar:not([hidden]))>footer{display:none}
+}
+@media(max-height:560px) and (min-width:560px) and (max-width:740px) and (orientation:landscape){
+ #app.playing>header .button-label{display:none}
+ #app.playing #hud{grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr)}
+ #app.playing #hud .fighter-card{padding:5px 7px}
+}
+
+/* Optional Control Center presentation. Classic remains the original stylesheet. */
+.control-welcome,.control-profile,.control-footer{display:contents}
+.control-mode-icon{display:none}
+.interface-switcher{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px;font-size:12px}
+.interface-switcher>div{display:flex;gap:4px;padding:4px;border:1px solid #ffffff80;border-radius:28px}
+#app#app .interface-switcher button{padding:9px 16px;min-height:44px;border-radius:24px}
+body.christmas #app#app .interface-switcher button[aria-pressed=true]{background:#1674db!important;color:#fff!important;border-color:#8ec7ff!important;text-shadow:none!important}
+.interface-switcher small{font-size:11px}
+#interfaceToggle svg{width:20px;height:20px;flex-shrink:0}
+body.christmas.control-ui{--glass-ink:#f4f8ff;--glass-muted:#dbe6f4;--control-surface:linear-gradient(135deg,#20374e66,#112a4061)}
+body.christmas.control-ui #app#app :is(header,footer,.menu,.shade,.dialog,.scene-caption,#hud,#survivalHud,#trainingToolbar){color:#f4f8ff!important}
+body.christmas.control-ui #app#app :is(header,footer,.menu,.shade,.scene-caption,#hud,#survivalHud,#trainingToolbar) :is(h1,h2,h3,h4,p,span,small,strong,b,em,del,label,dt,dd,li,th,td,output,summary,button,input,select,textarea,kbd){color:#f4f8ff!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+body.christmas.control-ui #app#app :is(.description,.cpu-note,.bonus-guide,.exp-note,.outfit-note,.net-mini,.gift-dates,.hero-choice small,.combat-earnings-note,.community-note,.interface-switcher small){color:#dbe6f4!important}
+body.christmas.control-ui #app#app :is(button,input,select,textarea){background:#ffffff0d!important;border:1px solid #c7dcf84a!important;box-shadow:inset 0 1px #ffffff12!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.christmas.control-ui #app#app :is(button,input,select,textarea):focus-visible{outline:3px solid #a6dcff!important;outline-offset:3px}
+body.christmas.control-ui #app#app select option{background:#1b2c40;color:#fff}
+body.christmas.control-ui #app#app button:not(:disabled):hover{background:#ffffff24!important;border-color:#e0f1ffa8!important}
+body.christmas.control-ui #app#app button:disabled{opacity:.58}
+body.christmas.control-ui #app#app :is(.primary,#shopBtn,.hero-choice[aria-pressed=true],.interface-switcher button[aria-pressed=true]){background:linear-gradient(135deg,#1685f4e8,#165ed2df)!important;border-color:#a6d9ffc9!important;box-shadow:inset 0 1px #ffffff50,0 6px 20px #0057b826!important;color:#fff!important}
+body.christmas.control-ui #app#app>header{background:#182f4566!important;border:1px solid #f1f8ff60!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important;box-shadow:inset 0 1px #ffffff36,0 10px 24px #020e2524!important}
+body.christmas.control-ui #app#app .utility{border-radius:50px}
+body.christmas.control-ui #app#app .menu{padding:106px 28px 42px;background:linear-gradient(110deg,#08182b42,#152a3a2e)!important;align-items:center;scrollbar-color:#d0e7ff70 transparent}
+body.christmas.control-ui #app#app .menu-content{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:'welcome play' 'roster play' 'wallet play' 'profile profile' 'end end';gap:18px;align-items:start;width:1150px;max-width:100%;margin:auto;padding:0;border:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.christmas.control-ui #app#app .menu-content::before{display:none}
+body.christmas.control-ui #app#app :is(.control-welcome,.control-profile,.roster-section,.play-section,.wallet-row,.dialog){display:block;min-width:0;margin:0;padding:24px;border:1px solid #e8f4ff72!important;border-radius:32px;background:var(--control-surface)!important;box-shadow:inset 0 1px 1px #ffffff42,0 14px 40px #05112630!important;backdrop-filter:blur(16px) saturate(1.4)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important}
+body.christmas.control-ui #app#app .control-welcome{grid-area:welcome}
+body.christmas.control-ui #app#app .control-profile{grid-area:profile}
+body.christmas.control-ui #app#app .control-footer{grid-area:end;display:block;padding:0 12px}
+body.christmas.control-ui #app#app .roster-section{grid-area:roster}
+body.christmas.control-ui #app#app .play-section{grid-area:play}
+body.christmas.control-ui #app#app .wallet-row{grid-area:wallet;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 22px}
+body.christmas.control-ui #app#app .wallet-row #shopBtn{min-height:48px;border-radius:26px}
+body.christmas.control-ui #app#app .eyebrow{font-size:10px;letter-spacing:1.6px;margin:0 0 18px;line-height:1.6}
+body.christmas.control-ui #app#app .eyebrow span{background:#ffffff13;border:1px solid #ffffff35}
+body.christmas.control-ui #app#app .arena-heading{align-items:center;gap:18px}
+body.christmas.control-ui #app#app .arena-heading h1{font-size:clamp(34px,3.8vw,52px);line-height:1.02;letter-spacing:-2px;margin:0}
+body.christmas.control-ui #app#app #christmasGift{border-radius:26px;flex:0 1 150px;min-width:125px;padding:14px 10px;background:#a9665a35!important;opacity:1}
+body.christmas.control-ui #app#app #christmasGift svg{width:40px;height:40px}
+body.christmas.control-ui #app#app #christmasGift strong{font-size:14px}
+body.christmas.control-ui #app#app #christmasGift span{font-size:11px}
+body.christmas.control-ui #app#app .gift-countdown-wrap{display:flex;align-items:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+body.christmas.control-ui #app#app #giftCountdownLabel{flex:1;min-width:85px;font-size:11px;line-height:1.5;margin:0;max-width:100px}
+body.christmas.control-ui #app#app .gift-countdown{flex:1;min-width:210px;max-width:310px;gap:7px;padding:12px 14px;border:1px solid #ffffff40;border-radius:40px;background:#ffffff0e!important;box-shadow:inset 0 1px #ffffff20!important}
+body.christmas.control-ui #app#app .gift-countdown strong{font-size:24px}
+body.christmas.control-ui #app#app .gift-countdown span{font-size:9px;letter-spacing:1px}
+body.christmas.control-ui #app#app .gift-dates{font-size:10px;line-height:1.5;margin:6px 0 14px}
+body.christmas.control-ui #app#app .description{font-size:13px;line-height:1.6;margin:0 0 12px;max-width:none}
+body.christmas.control-ui #app#app #questShortcut{min-height:44px;border-radius:24px;padding:11px 16px;font-size:12px}
+body.christmas.control-ui #app#app .interface-switcher{margin-top:16px;gap:8px}
+body.christmas.control-ui #app#app .interface-switcher small{flex:1;min-width:90px;font-size:10px}
+body.christmas.control-ui #app#app .interface-switcher button{font-size:12px}
+body.christmas.control-ui #app#app .roster-label{font-size:14px;letter-spacing:0;margin:0 0 16px}
+body.christmas.control-ui #app#app .hero-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+body.christmas.control-ui #app#app .hero-choice{border-radius:22px;min-width:0;padding:6px 3px 10px!important}
+body.christmas.control-ui #app#app .hero-choice canvas{width:65px!important;height:68px!important;max-width:100%}
+body.christmas.control-ui #app#app .hero-choice strong{font-size:10px;min-height:26px;line-height:1.3}
+body.christmas.control-ui #app#app .hero-choice small{font-size:9px}
+body.christmas.control-ui #app#app .hero-info{background:#ffffff0b!important;border-color:#ffffff30;font-size:12px}
+body.christmas.control-ui #app#app .play-section .ios-section-title{font-size:22px;letter-spacing:-.7px;margin:0 0 16px}
+body.christmas.control-ui #app#app .arena-picker{border:0;background:transparent!important;padding:0;margin:0 0 20px;display:flex;flex-direction:column;align-items:stretch;gap:7px;font-size:12px}
+body.christmas.control-ui #app#app :is(.arena-picker select,.difficulty select){min-height:46px;border-radius:18px;padding:10px 14px;font-size:14px;width:100%}
+body.christmas.control-ui #app#app .difficulty{background:transparent!important;border:0;padding:0;display:grid;grid-template-columns:1fr 1.2fr;gap:12px;font-size:12px;margin:0}
+body.christmas.control-ui #app#app .cpu-note{font-size:11px;margin:10px 0 18px;line-height:1.5}
+body.christmas.control-ui #app#app :is(.mode-grid,.extra-modes,.expansion-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+body.christmas.control-ui #app#app :is(.mode-grid,.extra-modes,.expansion-grid)>button{min-height:132px;border-radius:28px;padding:16px!important;text-align:left;display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:8px;font-size:13px;font-weight:650;line-height:1.4;white-space:normal}
+body.christmas.control-ui #app#app :is(.mode-grid,.extra-modes,.expansion-grid)>button small{font-size:10px;font-weight:400;line-height:1.5;opacity:.8;margin:0;display:block}
+body.christmas.control-ui #app#app .control-mode-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#1677e4;box-shadow:inset 0 1px #ffffff4d}
+body.christmas.control-ui #app#app .control-mode-icon svg{width:21px;height:21px}
+body.christmas.control-ui #app#app #tournamentBtn .control-mode-icon{background:#fff;color:#1670db!important}
+body.christmas.control-ui #app#app #survivalBtn .control-mode-icon{background:#e95b31}
+body.christmas.control-ui #app#app #trainingBtn .control-mode-icon{background:#27a66a}
+body.christmas.control-ui #app#app #questsBtn .control-mode-icon{background:#995ee8}
+body.christmas.control-ui #app#app #bossBtn .control-mode-icon{background:#c9475f}
+body.christmas.control-ui #app#app .bonus-guide{font-size:11px;line-height:1.7;margin:16px 0}
+body.christmas.control-ui #app#app .online-entry{display:flex;align-items:center;justify-content:flex-start;gap:12px;border-radius:40px;min-height:64px;font-size:13px;padding:12px 16px!important}
+body.christmas.control-ui #app#app .identity-heading{margin-top:0;font-size:12px}
+body.christmas.control-ui #app#app :is(.battle-card-controls,.combat-card[data-rank=classic]){background:#ffffff0b!important;border-color:#ffffff40}
+body.christmas.control-ui #app#app .combat-card:not([data-rank=classic]){text-shadow:0 1px 4px #000!important}
+body.christmas.control-ui #app#app .combat-card:not([data-rank=classic]) :is(dt,dd,span,small){text-shadow:0 1px 4px #000!important}
+body.christmas.control-ui #app#app .combat-earnings-note{font-size:11px}
+body.christmas.control-ui #app#app .scene-caption{display:none}
+body.christmas.control-ui #app#app .shade{background:#09172847!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+body.christmas.control-ui #app#app :is(.shop-collection,.shop-hero,.upgrade-card,.upgrade-target,.local-player,.quest-card,.cosmetic-card){background:#ffffff0b!important;border-color:#ffffff45!important;border-radius:24px}
+body.christmas.control-ui #app#app :is(#hud .fighter-card,#hud .match-info,#survivalHud,#bossHud,#trainingToolbar,footer){background:#0c2032a8!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;border:1px solid #e2f1ff8a!important;box-shadow:inset 0 1px #ffffff30!important}
+body.christmas.control-ui #app#app :is(.fighter-condition,.training-readout){background:#ffffff14!important;border-color:#ffffff40!important}
+body.christmas.control-ui #app#app #holidayDecor{opacity:.65}
+@media(max-width:1000px){
+ body.christmas.control-ui #app#app .menu{padding:98px 18px 28px}
+ body.christmas.control-ui #app#app .menu-content{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ body.christmas.control-ui #app#app :is(.control-welcome,.control-profile,.roster-section,.play-section){padding:20px}
+ body.christmas.control-ui #app#app .hero-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.christmas.control-ui #app#app .interface-switcher small{flex-basis:100%}
+ #interfaceToggle .button-label{display:none}
+}
+@media(max-width:760px){
+ body.christmas.control-ui #app#app .menu{padding:94px 12px 26px}
+ body.christmas.control-ui #app#app .menu-content{display:flex;flex-direction:column;gap:14px;width:560px}
+ body.christmas.control-ui #app#app .menu-content>div,body.christmas.control-ui #app#app .menu-content>section{width:100%}
+ body.christmas.control-ui #app#app .control-welcome{order:0}
+ body.christmas.control-ui #app#app .roster-section{order:1}
+ body.christmas.control-ui #app#app .wallet-row{order:2}
+ body.christmas.control-ui #app#app .play-section{order:3}
+ body.christmas.control-ui #app#app .control-profile{order:4}
+ body.christmas.control-ui #app#app .control-footer{order:5}
+ body.christmas.control-ui #app#app .hero-picker{display:grid;grid-auto-flow:column;grid-auto-columns:90px;grid-template-columns:none;grid-template-rows:1fr;overflow-x:auto;padding:4px 4px 13px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b4d6f999 transparent}
+ body.christmas.control-ui #app#app .hero-choice{scroll-snap-align:start}
+ body.christmas.control-ui #app#app .hero-choice canvas{width:70px!important;height:74px!important}
+ body.christmas.control-ui #app#app .interface-switcher small{flex-basis:auto}
+ body.christmas.control-ui #app#app .arena-heading h1{font-size:42px}
+ body.christmas.control-ui #app#app :is(.mode-grid,.extra-modes,.expansion-grid)>button{min-height:132px}
+}
+@media(max-width:420px){
+ body.christmas.control-ui #app#app .arena-heading h1{font-size:36px}
+ body.christmas.control-ui #app#app .arena-heading{gap:8px}
+ body.christmas.control-ui #app#app #christmasGift{min-width:120px}
+ body.christmas.control-ui #app#app .interface-switcher small{flex-basis:100%}
+ body.christmas.control-ui #app#app .difficulty{grid-template-columns:1fr}
+ body.christmas.control-ui #app#app :is(.mode-grid,.extra-modes,.expansion-grid)>button{padding:14px!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ body.christmas.control-ui #app#app :is(.control-welcome,.control-profile,.roster-section,.play-section,.wallet-row,.dialog){background:#25384bf5!important}
+}
+
+body.christmas.control-ui #app#app .brand{color:#eef6ff!important}
+body.christmas.control-ui #app#app .brand-mark{color:#b4dfff!important}
+body.christmas.control-ui #app#app .menu-content{align-content:start}
+body.christmas.control-ui #app#app .roster-section{align-self:stretch}
+
+body.christmas.control-ui #app#app .menu-content{grid-template-rows:min-content 1fr min-content auto auto}
+@media(max-width:520px){
+ body.christmas #app#app>header{left:10px;right:10px;top:10px;padding:8px 10px}
+ #app#app>header .brand{font-size:0!important;letter-spacing:0;gap:0;flex-shrink:0}
+ #app#app>header .brand-mark{width:24px;height:24px}
+ #app#app>header .utility{min-width:44px;min-height:44px;padding:8px}
+ #app#app>header .top-actions{gap:4px}
+ #app#app>header .button-label{display:none}
+}
+#app#app>header .utility{min-width:44px;min-height:44px}
+body.christmas.control-ui #app#app .holiday-banner>div{color:#e0eaf8!important;text-shadow:none!important;-webkit-text-stroke:0}
+body.christmas.control-ui #app#app #hud :is(.fighter-name,.lives){color:#b7ffe0!important;text-shadow:none!important;-webkit-text-stroke:0}
+body.christmas.control-ui #app#app #hud .rival :is(.fighter-name,.lives){color:#ffd4ac!important}
+#app#app #menu{scroll-padding-top:90px}
+@media(max-width:1000px){#app#app>header .button-label{display:none}}

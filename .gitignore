@@ -1,0 +1,9 @@
+node_modules/
+public/
+.netlify/
+.env
+.env.*
+!.env.example
+.local-data/
+*.log
+admin-key.txt

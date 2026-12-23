@@ -1,0 +1,22 @@
+<section id="accountScreen" class="shade" role="dialog" aria-modal="true" aria-labelledby="accountTitle" hidden><div class="dialog account-dialog">
+<p class="small-label">TON NOM. TON COMBATTANT. TON HISTOIRE.</p><h2 id="accountTitle">Entre dans l’arène.</h2>
+<p id="accountHint">Crée ton pseudo, puis garde ton code personnel pour retrouver ton compte sur un autre ordinateur.</p>
+<form id="accountForm" novalidate>
+<label class="account-label" for="accountMode">Ton compte</label>
+<select id="accountMode"><option value="create">Créer un compte</option><option value="restore">Retrouver mon compte</option><option value="admin">Première activation admin</option></select>
+<label class="account-label" for="accountName">Ton pseudo</label><input id="accountName" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="48" placeholder="Ton nom de joueur" aria-describedby="accountNameHelp accountError"><small id="accountNameHelp">1 à 24 caractères · Chaque pseudo est unique</small>
+<div id="codeField" hidden><label class="account-label" for="accountCode">Ton code personnel</label><input id="accountCode" name="password" type="password" autocomplete="current-password" maxlength="100" placeholder="SKY-…"><small>Retrouve-le dans le fichier téléchargé à la création.</small></div>
+<div id="setupField" hidden><label class="account-label" for="accountSetupKey">Clé d’activation admin</label><input id="accountSetupKey" type="password" autocomplete="off" maxlength="200"><small>Le propriétaire configure cette clé dans les variables du projet Netlify.</small></div>
+<small id="protectedAccountNote" hidden>dark silver est réservé à son propriétaire. Connaître ce nom ne donne aucun droit admin.</small>
+<button class="primary" id="accountCreate" type="submit">Créer mon compte</button></form>
+<div id="recoveryPanel" hidden>
+<p class="account-label">GARDE TON CODE PERSONNEL</p><p>Pseudo : <strong id="recoveryName"></strong></p><code id="recoveryCode" tabindex="-1"></code>
+<p class="recovery-note">Ce code ouvre ton compte sur un autre ordinateur. Garde-le privé : sans ce code, tu ne pourras pas récupérer ton compte si tu es déconnecté.</p>
+<button type="button" class="secondary" id="recoveryDownload">Télécharger mon code</button>
+<button type="button" class="primary" id="recoveryContinue">J’ai gardé mon code · Créer le compte</button>
+<button type="button" class="secondary" id="recoveryBack">Modifier le pseudo</button>
+</div>
+<p id="accountError" role="alert" aria-live="polite"></p>
+<button type="button" class="secondary" id="accountCancel" hidden>Revenir à mon compte</button>
+<button type="button" class="secondary" id="accountLogout" hidden>Me déconnecter de cet ordinateur</button>
+</div></section>
