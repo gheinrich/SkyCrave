@@ -8,7 +8,7 @@ import {createHandler,CHRISTMAS_GIFT,salePrice} from '../server/api.mjs';
 test('Cadeau Noël : horaires Paris et récompense unique par compte partagé',async t=>{
  const db=new PGlite();t.after(()=>db.close());
  await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_accounts/migration.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_player_roles/migration.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../netlify/database/migrations/20261222_player_roles/migration.sql',import.meta.url),'utf8'));
  let time=CHRISTMAS_GIFT.start-1;
  const secret=randomBytes(32).toString('hex'),recovery=randomBytes(16).toString('hex'),origin='https://arena.example',cookies={};
  let handler=createHandler({db,adminSecret:secret,now:()=>time});

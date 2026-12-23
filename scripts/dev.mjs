@@ -8,7 +8,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 await mkdir(path.join(root,'.local-data'),{recursive:true});
 const db=new PGlite(process.env.SKYBOUND_TEST_DB==='memory'?undefined:path.join(root,'.local-data/db'));
 await db.exec(await readFile(path.join(root,'netlify/database/migrations/20261221_accounts/migration.sql'),'utf8'));
-await db.exec(await readFile(path.join(root,'netlify/database/migrations/20261221_player_roles/migration.sql'),'utf8'));
+await db.exec(await readFile(path.join(root,'netlify/database/migrations/20261222_player_roles/migration.sql'),'utf8'));
 let adminSecret=process.env.SKYBOUND_ADMIN_SECRET||'';
 try{if(!adminSecret)adminSecret=(await readFile(path.join(root,'admin-key.txt'),'utf8')).trim();}catch{}
 const handler=createHandler({db,adminSecret,secureCookies:false});

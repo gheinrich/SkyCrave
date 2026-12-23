@@ -7,7 +7,7 @@ import {createHandler,freshProfile,migrateUpgrades} from '../server/api.mjs';
 
 test('Parties de survie et tournois joués : sauvegarde et comptage unique',async t=>{
  const db=new PGlite();t.after(()=>db.close());await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_accounts/migration.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_player_roles/migration.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../netlify/database/migrations/20261222_player_roles/migration.sql',import.meta.url),'utf8'));
  const cookies={},code=randomBytes(16).toString('hex');let time=Date.now();
  const handler=createHandler({db,now:()=>time}),op=body=>({...body,operationId:randomUUID()});
  async function req(who,path,body){

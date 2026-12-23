@@ -6,7 +6,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {createHandler} from '../server/api.mjs';
 import {parisDay,questsForDay,mutateExpansion,normalizeExpansion,COSMETICS} from '../server/arena-data.mjs';
 test('Quêtes quotidiennes et vestiaire avec comptes partagés',async t=>{
- const db=new PGlite();t.after(()=>db.close());for(const name of ['20261221_accounts','20261221_player_roles'])await db.exec(await readFile(new URL('../netlify/database/migrations/'+name+'/migration.sql',import.meta.url),'utf8'));
+ const db=new PGlite();t.after(()=>db.close());for(const name of ['20261221_accounts','20261222_player_roles'])await db.exec(await readFile(new URL('../netlify/database/migrations/'+name+'/migration.sql',import.meta.url),'utf8'));
  let time=Date.parse('2026-12-22T10:00:00Z');const cookies={},code=randomBytes(16).toString('hex'),handler=createHandler({db,now:()=>time}),op=body=>({...body,operationId:randomUUID()});
  async function req(who,path,body){const r=await handler(new Request('https://arena.example/api/'+path,{method:body?'POST':'GET',headers:{Origin:'https://arena.example','Content-Type':'application/json',...(cookies[who]?{Cookie:cookies[who]}:{})},...(body?{body:JSON.stringify(body)}:{})}),{ip:who});if(r.headers.has('set-cookie'))cookies[who]=r.headers.get('set-cookie').split(';')[0];return {status:r.status,...await r.json()};}
  await req('a','account',{name:'Quêtes test',code});await req('b','account',{name:'Autre joueur',code});let match;

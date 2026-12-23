@@ -7,7 +7,7 @@ import {createHandler,HERO_PRICES,HERO_DISCOUNTS,salePrice} from '../server/api.
 
 test('Promotions autorisées et avantages Senior',async t=>{
  const db=new PGlite();t.after(()=>db.close());
- for(const name of ['20261221_accounts','20261221_player_roles'])await db.exec(await readFile(new URL('../netlify/database/migrations/'+name+'/migration.sql',import.meta.url),'utf8'));
+ for(const name of ['20261221_accounts','20261222_player_roles'])await db.exec(await readFile(new URL('../netlify/database/migrations/'+name+'/migration.sql',import.meta.url),'utf8'));
  const secret=randomBytes(32).toString('hex'),code=()=>randomBytes(16).toString('hex'),seniorCode=code(),cookies={};
  const handler=createHandler({db,adminSecret:secret}),op=data=>({...data,operationId:randomUUID()});
  async function req(who,path,body){

@@ -7,7 +7,7 @@ import {createHandler,HERO_PRICES,salePrice,CHRISTMAS_GIFT} from '../server/api.
 
 test('Sous-admin, cartes choisies et cartes offertes',async t=>{
  const db=new PGlite();t.after(()=>db.close());await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_accounts/migration.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_player_roles/migration.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../netlify/database/migrations/20261222_player_roles/migration.sql',import.meta.url),'utf8'));
  const secret=randomBytes(32).toString('hex'),code=()=>randomBytes(16).toString('hex'),recovery=code(),guestCode=code(),cookies={};
  const handler=createHandler({db,adminSecret:secret}),op=data=>({...data,operationId:randomUUID()});
  async function req(who,path,body){

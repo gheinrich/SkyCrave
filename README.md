@@ -229,7 +229,7 @@ Avec les remises actuelles, Senior peut débloquer gratuitement Stormtrooper, Ba
 
 La version Netlify préparée enregistre le rôle dans PostgreSQL. `POST /api/admin/promote` vérifie le rôle admin, verrouille le compte cible et applique la promotion dans une transaction idempotente. Le rôle n’est jamais accepté depuis un profil client. Les droits, les prix après remise et le plafond des quatre niveaux gratuits sont recalculés côté serveur. Les promotions sont retrouvées à l’actualisation, à la synchronisation du menu et après récupération du compte sur un autre navigateur.
 
-La nouvelle migration additive `netlify/database/migrations/20261221_player_roles/migration.sql` doit être appliquée après `20261221_accounts/migration.sql`, y compris pour un déploiement existant. Elle étend les rangs et autorise plusieurs admins tout en conservant dark silver comme admin. L’aperçu local applique les deux migrations. Les anciennes migrations ne sont pas modifiées. Ce paquet reste préparé, sans publication Netlify effectuée ici.
+La nouvelle migration additive `netlify/database/migrations/20261222_player_roles/migration.sql` doit être appliquée après `20261221_accounts/migration.sql`, y compris pour un déploiement existant. Elle étend les rangs et autorise plusieurs admins tout en conservant dark silver comme admin. L’aperçu local applique les deux migrations. Les anciennes migrations ne sont pas modifiées. Ce paquet reste préparé, sans publication Netlify effectuée ici.
 
 
 ## Bonus à ramasser — 21 décembre 2026

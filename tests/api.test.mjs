@@ -14,7 +14,7 @@ test('Comptes partagés et économie avec une vraie base PostgreSQL embarquée',
  const db=new PGlite();
  t.after(()=>db.close());
  await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_accounts/migration.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../netlify/database/migrations/20261221_player_roles/migration.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../netlify/database/migrations/20261222_player_roles/migration.sql',import.meta.url),'utf8'));
  let clock=Date.now();
  let handler=createHandler({db,adminSecret:secret,now:()=>clock});
  const jar={};

@@ -510,3 +510,10 @@ Versions : Site/HTML `2026-12-23.30064d28c3a7` ; Netlify préparé `2026-12-23.c
 - `npm test` réussit ; exécution directe des huit suites : 77 tests réussis, aucun échec ni test ignoré (groupes compris).
 - 44 fichiers sources prévus pour le dépôt ; recherche de motifs de clés privées et de jetons sans résultat. Les dépendances installées, sorties `public/`, données locales, fichiers d’environnement et clés admin sont exclus par `.gitignore`.
 - Le déploiement Netlify et la création de sa base restent à effectuer.
+
+## 23 décembre — Correction du premier déploiement Netlify
+
+- Le journal Netlify confirme la création de la base, la réussite du build et l’empaquetage des fonctions. La publication a échoué avant l’application des migrations : les deux dossiers utilisaient le numéro `20261221`.
+- Migration des rôles renommée en `20261222_player_roles` ; références de l’aperçu local, des huit suites de tests et de la documentation mises à jour. Le SQL reste identique.
+- Noms et numéros des migrations vérifiés ; les deux migrations s’appliquent dans l’ordre, dans une seule transaction sur une base PGlite neuve. Les quatre tables attendues sont présentes.
+- Build réussi ; 77 tests réussis, aucun échec. La réussite du prochain déploiement Netlify reste à confirmer.
